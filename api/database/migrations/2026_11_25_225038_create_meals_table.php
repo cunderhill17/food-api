@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('meals', function (Blueprint $table) {
             $table->id();
+            $table->foreignId("cuisine_id")->constrained()->cascadeOnDelete();
+            $table->foreignId("meal_type_id")->constrained()->cascadeOnDelete();
             $table->string('name');
             $table->string('prep_time')->nullable();
             $table->string('cook_time')->nullable();
