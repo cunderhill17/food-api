@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 26, 2026 at 02:23 AM
+-- Generation Time: Nov 28, 2026 at 01:40 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -101,7 +101,8 @@ INSERT INTO `cuisines` (`id`, `name`, `created_at`, `updated_at`) VALUES
 (36, 'Persian (Iranian)', NULL, NULL),
 (37, 'Russian', NULL, NULL),
 (38, 'German', NULL, NULL),
-(39, 'British', NULL, NULL);
+(39, 'British', NULL, NULL),
+(41, 'Middle Eastern', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -209,7 +210,7 @@ INSERT INTO `ingredients` (`id`, `name`, `image`, `created_at`, `updated_at`) VA
 (27, 'Raspberry', NULL, NULL, NULL),
 (28, 'Strawberry', NULL, NULL, NULL),
 (29, 'Watermelon', NULL, NULL, NULL),
-(30, 'Artichoke', 'Arugula', NULL, NULL),
+(30, 'Artichoke', '', NULL, NULL),
 (31, 'Beet', NULL, NULL, NULL),
 (32, 'Bell Pepper', NULL, NULL, NULL),
 (33, 'Broccoli', NULL, NULL, NULL),
@@ -431,7 +432,18 @@ INSERT INTO `ingredients` (`id`, `name`, `image`, `created_at`, `updated_at`) VA
 (249, 'Olives', NULL, NULL, NULL),
 (250, 'Miso', NULL, NULL, NULL),
 (251, 'Tofu', NULL, NULL, NULL),
-(252, 'Tempeh', NULL, NULL, NULL);
+(252, 'Tempeh', NULL, NULL, NULL),
+(253, 'water', NULL, NULL, NULL),
+(254, 'Lemon Juice', NULL, NULL, NULL),
+(255, 'Whipping Cream', NULL, NULL, NULL),
+(256, 'Cointreau', NULL, NULL, NULL),
+(257, 'Red Wine Vinegar', NULL, NULL, NULL),
+(258, 'Sunflower Seed Kernels', NULL, NULL, NULL),
+(259, 'Arugula', NULL, NULL, NULL),
+(260, 'Grapeseed Oil', NULL, NULL, NULL),
+(261, 'Red Grapes', NULL, NULL, NULL),
+(262, 'Flatbread', NULL, NULL, NULL),
+(263, 'Lobster Tail', NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -447,6 +459,45 @@ CREATE TABLE `ingredient_variants` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `ingredient_variants`
+--
+
+INSERT INTO `ingredient_variants` (`id`, `variant_id`, `ingredient_id`, `created_at`, `updated_at`) VALUES
+(1, 16, 145, NULL, NULL),
+(2, 2, 43, NULL, NULL),
+(3, 53, 253, NULL, NULL),
+(4, 53, 219, NULL, NULL),
+(5, 20, 254, NULL, NULL),
+(6, 54, 198, NULL, NULL),
+(7, 53, 238, NULL, NULL),
+(8, 53, 192, NULL, NULL),
+(13, 1, 154, NULL, NULL),
+(14, 55, 43, NULL, NULL),
+(15, 20, 166, NULL, NULL),
+(16, 7, 110, NULL, NULL),
+(17, 5, 28, NULL, NULL),
+(18, 34, 223, NULL, NULL),
+(19, 56, 256, NULL, NULL),
+(20, 57, 255, NULL, NULL),
+(21, 53, 230, NULL, NULL),
+(22, 53, 257, NULL, NULL),
+(23, 53, 220, NULL, NULL),
+(24, 53, 221, NULL, NULL),
+(25, 58, 215, NULL, NULL),
+(26, 53, 260, NULL, NULL),
+(27, 60, 259, NULL, NULL),
+(28, 59, 261, NULL, NULL),
+(29, 61, 258, NULL, NULL),
+(30, 1, 177, NULL, NULL),
+(31, 11, 192, NULL, NULL),
+(32, 62, 216, NULL, NULL),
+(33, 1, 168, NULL, NULL),
+(34, 1, 59, NULL, NULL),
+(35, 40, 263, NULL, NULL),
+(36, 49, 262, NULL, NULL),
+(37, 20, 47, NULL, NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -461,6 +512,26 @@ CREATE TABLE `instructions` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `instructions`
+--
+
+INSERT INTO `instructions` (`id`, `meal_id`, `order`, `description`, `created_at`, `updated_at`) VALUES
+(1, 1, 1, 'Place beans and garlic in a food processor; pulse 5 times or until chopped', NULL, NULL),
+(2, 1, 2, 'Add 1/2 cup water and remaining ingredients; pulse until smooth, scraping down sides as needed', NULL, NULL),
+(3, 1, 3, 'Extra: Prepare and refrigerate a day ahead; let it stand at room temperature for 30 minutes before serving', NULL, NULL),
+(4, 2, 1, 'Drop nuts and garlic through food chute with food processor on; process until minced', NULL, NULL),
+(5, 2, 2, 'Add oil; pulse 3 times. Add basil cheese, and salt; process until finely minced, scraping sides of bowl once', NULL, NULL),
+(6, 3, 1, 'Combine strawberries, half the powdered sugar, and Cointreau in a bowl. Cover and chill for 3 1/2 hours', NULL, NULL),
+(7, 3, 2, 'Place cream, the rest of the sugar, and vanilla in a small bowl; beat with a mixer at high speed until stiff peaks form. ', NULL, NULL),
+(8, 3, 3, 'Spoon whipped cream mixture over strawberry mixture. Garnish with mint if desired. Serve Immediately', NULL, NULL),
+(9, 4, 1, 'Combine red wine vinegar, honey, maple syrup, and mustard in a small bowl. Gradually add oil, stirring with a whisk', NULL, NULL),
+(10, 4, 2, 'Combine arugula, grapes, sunflower seed kernels, and thyme in a large bowl. ', NULL, NULL),
+(11, 4, 3, 'Drizzle vinegar mixture over arugula; sprinkle with salt and pepper. Toss gently to coat', NULL, NULL),
+(12, 5, 1, 'To prepare lemon mayonnaise, combine mayonnaise, fresh chives, lemon juice, and ground pepper. Stir well. ', NULL, NULL),
+(13, 5, 2, 'Chop lobster tail into pieces. Combine lemon mayonnaise, tomato and chopped lobster. Stir Well.', NULL, NULL),
+(14, 5, 3, 'Divide lobster mixture evenly among flatbreads. Top each serving with 2 lettuce leaves. Roll up jelly-roll fashion.', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -517,6 +588,17 @@ CREATE TABLE `meals` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `meals`
+--
+
+INSERT INTO `meals` (`id`, `cuisine_id`, `meal_type_id`, `name`, `prep_time`, `cook_time`, `portions`, `image`, `slug`, `created_at`, `updated_at`) VALUES
+(1, 41, 41, 'Traditional Hummus', NULL, NULL, 'Yields 3 1/4 cups, Serving Size: 2 tablespoons', NULL, 'traditional-hummus', NULL, NULL),
+(2, 2, 42, 'Classic Pesto', NULL, NULL, 'Yields 3/4 Cup, serving size: 1 tablespoon', NULL, 'classic-pesto', NULL, NULL),
+(3, 17, 40, 'Strawberries Romanoff', NULL, NULL, 'Yield: 4 Servings, serving size: about 3/4 cup strawberry mixture and 3 tablespoons whipped cream mixture', NULL, 'strawberries-romanoff', NULL, NULL),
+(4, 15, 3, 'Arugula, Grape, and Sunflower Seed Salad', NULL, NULL, 'Yields: 6 servings, serving size: about 1 cup', NULL, 'arugula-grape-sunflower-seed-salad', NULL, NULL),
+(5, 15, 14, 'Lobster Wraps with Lemon Mayonnaise', NULL, NULL, 'Yield: 4 servings, serving size: 1 wrap', NULL, 'lobster-wraps-lemon-mayonnaise', NULL, NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -530,6 +612,20 @@ CREATE TABLE `meal_dietary_restrictions` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `meal_dietary_restrictions`
+--
+
+INSERT INTO `meal_dietary_restrictions` (`id`, `meal_id`, `dietary_restriction_id`, `created_at`, `updated_at`) VALUES
+(1, 1, 9, NULL, NULL),
+(2, 2, 2, NULL, NULL),
+(3, 2, 3, NULL, NULL),
+(6, 3, 3, NULL, NULL),
+(7, 4, 10, NULL, NULL),
+(8, 5, 8, NULL, NULL),
+(9, 5, 4, NULL, NULL),
+(10, 5, 6, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -546,6 +642,55 @@ CREATE TABLE `meal_ingredients` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `meal_ingredients`
+--
+
+INSERT INTO `meal_ingredients` (`id`, `measurement_id`, `meal_id`, `ingredient_variant_id`, `quantity`, `created_at`, `updated_at`) VALUES
+(1, 13, 1, 1, 15.50, NULL, NULL),
+(2, 13, 1, 1, 15.50, NULL, NULL),
+(3, 16, 1, 2, 2.00, NULL, NULL),
+(4, 4, 1, 3, 0.50, NULL, NULL),
+(5, 4, 1, 4, 0.25, NULL, NULL),
+(6, 2, 1, 5, 3.00, NULL, NULL),
+(7, 2, 1, 6, 2.00, NULL, NULL),
+(8, 1, 1, 7, 0.75, NULL, NULL),
+(9, 1, 1, 8, 0.25, NULL, NULL),
+(10, 2, 2, 13, 2.00, NULL, NULL),
+(11, 16, 2, 14, 2.00, NULL, NULL),
+(12, 2, 2, 6, 3.00, NULL, NULL),
+(13, 4, 2, 15, 4.00, NULL, NULL),
+(14, 4, 2, 16, 0.50, NULL, NULL),
+(15, 1, 2, 7, 0.25, NULL, NULL),
+(16, 4, 3, 17, 4.00, NULL, NULL),
+(17, 2, 3, 18, 3.00, NULL, NULL),
+(18, 2, 3, 18, 3.00, NULL, NULL),
+(19, 4, 3, 19, 0.25, NULL, NULL),
+(20, 4, 3, 20, 0.30, NULL, NULL),
+(21, 1, 3, 21, 0.25, NULL, NULL),
+(22, 2, 4, 22, 3.00, NULL, NULL),
+(23, 1, 4, 23, 1.00, NULL, NULL),
+(24, 1, 4, 24, 1.00, NULL, NULL),
+(25, 1, 4, 25, 0.50, NULL, NULL),
+(26, 1, 4, 26, 2.00, NULL, NULL),
+(27, 4, 4, 27, 7.00, NULL, NULL),
+(28, 4, 4, 28, 2.00, NULL, NULL),
+(29, 2, 4, 29, 2.00, NULL, NULL),
+(30, 1, 4, 30, 1.00, NULL, NULL),
+(31, 1, 4, 7, 0.25, NULL, NULL),
+(32, 1, 4, 31, 0.25, NULL, NULL),
+(33, 4, 5, 32, 0.25, NULL, NULL),
+(34, 2, 5, 33, 2.00, NULL, NULL),
+(35, 1, 5, 5, 1.00, NULL, NULL),
+(36, 1, 5, 31, 0.12, NULL, NULL),
+(37, 4, 5, 34, 0.75, NULL, NULL),
+(38, 13, 5, 35, 4.00, NULL, NULL),
+(39, 13, 5, 35, 4.00, NULL, NULL),
+(40, 13, 5, 35, 4.00, NULL, NULL),
+(41, 13, 5, 35, 4.00, NULL, NULL),
+(42, 21, 5, 36, 4.00, NULL, NULL),
+(43, 22, 5, 37, 8.00, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -618,7 +763,9 @@ INSERT INTO `meal_types` (`id`, `name`, `created_at`, `updated_at`) VALUES
 (37, 'Tart', NULL, NULL),
 (38, 'Donut', NULL, NULL),
 (39, 'Chocolate Dessert', NULL, NULL),
-(40, 'Fruit Dessert', NULL, NULL);
+(40, 'Fruit Dessert', NULL, NULL),
+(41, 'Dip', NULL, NULL),
+(42, 'Sauce', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -657,7 +804,9 @@ INSERT INTO `measurements` (`id`, `name`, `created_at`, `updated_at`) VALUES
 (17, 'Cube', NULL, NULL),
 (18, 'Chunk', NULL, NULL),
 (19, 'Stalk', NULL, NULL),
-(20, 'Bunch', NULL, NULL);
+(20, 'Bunch', NULL, NULL),
+(21, 'single', NULL, NULL),
+(22, 'Piece', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -779,7 +928,6 @@ INSERT INTO `variants` (`id`, `name`, `created_at`, `updated_at`) VALUES
 (9, 'Pureed', NULL, NULL),
 (10, 'Blended', NULL, NULL),
 (11, 'Ground', NULL, NULL),
-(12, 'Powdered', NULL, NULL),
 (13, 'Flaked', NULL, NULL),
 (14, 'Crumbled', NULL, NULL),
 (15, 'Pressed', NULL, NULL),
@@ -818,7 +966,18 @@ INSERT INTO `variants` (`id`, `name`, `created_at`, `updated_at`) VALUES
 (48, 'Bread', NULL, NULL),
 (49, 'Whole Wheat', NULL, NULL),
 (50, 'Brown', NULL, NULL),
-(51, 'Jasmine', NULL, NULL);
+(51, 'Jasmine', NULL, NULL),
+(52, 'whole', NULL, NULL),
+(53, 'plain', NULL, NULL),
+(54, 'Extra-Virgin', NULL, NULL),
+(55, 'Peeled', NULL, NULL),
+(56, '(Liqueur)', NULL, NULL),
+(57, 'Chilled', NULL, NULL),
+(58, 'Stone Ground', NULL, NULL),
+(59, 'Halved', NULL, NULL),
+(60, 'Loosely Packed', NULL, NULL),
+(61, 'Toasted', NULL, NULL),
+(62, 'Light', NULL, NULL);
 
 --
 -- Indexes for dumped tables
@@ -989,7 +1148,7 @@ ALTER TABLE `variants`
 -- AUTO_INCREMENT for table `cuisines`
 --
 ALTER TABLE `cuisines`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
 
 --
 -- AUTO_INCREMENT for table `dietary_restrictions`
@@ -1007,19 +1166,19 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT for table `ingredients`
 --
 ALTER TABLE `ingredients`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=253;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=264;
 
 --
 -- AUTO_INCREMENT for table `ingredient_variants`
 --
 ALTER TABLE `ingredient_variants`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- AUTO_INCREMENT for table `instructions`
 --
 ALTER TABLE `instructions`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `jobs`
@@ -1031,19 +1190,19 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `meals`
 --
 ALTER TABLE `meals`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `meal_dietary_restrictions`
 --
 ALTER TABLE `meal_dietary_restrictions`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `meal_ingredients`
 --
 ALTER TABLE `meal_ingredients`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=44;
 
 --
 -- AUTO_INCREMENT for table `meal_tags`
@@ -1055,13 +1214,13 @@ ALTER TABLE `meal_tags`
 -- AUTO_INCREMENT for table `meal_types`
 --
 ALTER TABLE `meal_types`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
 --
 -- AUTO_INCREMENT for table `measurements`
 --
 ALTER TABLE `measurements`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT for table `migrations`
@@ -1085,7 +1244,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `variants`
 --
 ALTER TABLE `variants`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
 
 --
 -- Constraints for dumped tables
