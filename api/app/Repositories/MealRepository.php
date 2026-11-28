@@ -9,6 +9,16 @@ class MealRepository implements MealRepositoryInterface
 {
     public function getAllMeals() 
     {
-        return Meal::all();
+        return Meal::with(['mealType', 'cuisine'])
+            ->paginate(2)
+            ->through(function ($meal) {
+                return [
+                    'id' => $meal->id,
+                    'name' => $meal->name,
+                    'meal_type' => $meal->mealType->name,
+                    'cuisine' => $meal->cuisine->name,
+                    'portion' => $meal->portions,
+                ];
+            });
     }
 }
