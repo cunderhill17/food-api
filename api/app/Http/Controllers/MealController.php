@@ -15,10 +15,16 @@ class MealController extends Controller
         $this->mealRepository = $mealRepository;
     }
 
-    public function index(): JsonResponse 
+    public function index(Request $request): JsonResponse 
     {
-        return response()->json([
-            'data' => $this->mealRepository->getAllMeals()
+        $validated = $request->validate([
+            'per_page' => 'nullable|integer|min:1|max:100'
         ]);
+
+        $perPage = $validated['per_page'] ?? 15;
+
+        return response()->json(
+            $this->mealRepository->getAllMeals($perPage)
+        );
     }
 }

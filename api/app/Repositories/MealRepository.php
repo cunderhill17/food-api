@@ -7,10 +7,10 @@ use App\Models\Meal;
 
 class MealRepository implements MealRepositoryInterface
 {
-    public function getAllMeals() 
+    public function getAllMeals(int $perPage) 
     {
         return Meal::with(['mealType', 'cuisine'])
-            ->paginate(2)
+            ->paginate($perPage)
             ->through(function ($meal) {
                 return [
                     'id' => $meal->id,
