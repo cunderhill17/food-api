@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Interfaces\MealRepositoryInterface;
 use App\Models\Meal;
+use Override;
 
 class MealRepository implements MealRepositoryInterface
 {
@@ -21,5 +22,10 @@ class MealRepository implements MealRepositoryInterface
                     'slug' => $meal->slug,
                 ];
             });
+    }
+
+    public function getSingleMeal(string $slug)
+    {
+        return Meal::where('slug', $slug)->firstOrFail();
     }
 }
