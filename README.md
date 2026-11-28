@@ -1,1 +1,103 @@
-# food-api
+# Food API
+
+
+## Table of Contents
+
+
+## API Routes: 
+
+### `Get All Recipes`
+
+Retrieve a list of all available recipes
+
+**End Point:**
+
+```
+GET /meals
+```
+
+**Query Parameters**
+
+| Parameter | Type | Required | Default | Description |
+| --- | --- | :---: | :---: | --- |
+| per_page | integer | no |  15 | Number of recipes to return per page. Accepts values between 1 and 100 |
+
+**Behaviour**
+
+Users select between 1 and 100 to determine the max number of results returned on a single page
+
+- if omitted, the results default to 15 per page
+- if a value outside of the range 1-100 or a non-integer value is provided, it will default to 15
+
+**Example Request**
+
+```
+GET {{domain}}/meals?per_page=3
+```
+
+**Example Response**
+
+```json
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": 1,
+            "name": "Traditional Hummus",
+            "meal_type": "Dip",
+            "cuisine": "Middle Eastern",
+            "portion": "Yields 3 1/4 cups, Serving Size: 2 tablespoons"
+        },
+        {
+            "id": 2,
+            "name": "Classic Pesto",
+            "meal_type": "Sauce",
+            "cuisine": "Italian",
+            "portion": "Yields 3/4 Cup, serving size: 1 tablespoon"
+        },
+        {
+            "id": 3,
+            "name": "Strawberries Romanoff",
+            "meal_type": "Fruit Dessert",
+            "cuisine": "French",
+            "portion": "Yield: 4 Servings, serving size: about 3/4 cup strawberry mixture and 3 tablespoons whipped cream mixture"
+        }
+    ],
+    "first_page_url": "{{domain}}/meals?page=1",
+    "from": 1,
+    "last_page": 2,
+    "last_page_url": "{{domain}}/meals?page=2",
+    "links": [
+        {
+            "url": null,
+            "label": "&laquo; Previous",
+            "page": null,
+            "active": false
+        },
+        {
+            "url": "{{domain}}/meals?page=1",
+            "label": "1",
+            "page": 1,
+            "active": true
+        },
+        {
+            "url": "{{domain}}/meals?page=2",
+            "label": "2",
+            "page": 2,
+            "active": false
+        },
+        {
+            "url": "{{domain}}/meals?page=2",
+            "label": "Next &raquo;",
+            "page": 2,
+            "active": false
+        }
+    ],
+    "next_page_url": "{{domain}}/meals?page=2",
+    "path": "{{domain}}/meals",
+    "per_page": 3,
+    "prev_page_url": null,
+    "to": 3,
+    "total": 5
+}
+```
