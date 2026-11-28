@@ -4,5 +4,6 @@ namespace App\Interfaces;
 
 interface MealRepositoryInterface 
 {
-    public function getAllMeals();
+    public function getAllMeals(int $perPage);
+    public function getSingleMeal(string $slug);
 }
