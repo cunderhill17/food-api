@@ -18,6 +18,7 @@ class MealRepository implements MealRepositoryInterface
                     'meal_type' => $meal->mealType->name,
                     'cuisine' => $meal->cuisine->name,
                     'portion' => $meal->portions,
+                    'slug' => $meal->slug,
                 ];
             });
     }
