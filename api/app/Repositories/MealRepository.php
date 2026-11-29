@@ -26,6 +26,17 @@ class MealRepository implements MealRepositoryInterface
 
     public function getSingleMeal(string $slug)
     {
-        return Meal::where('slug', $slug)->firstOrFail();
+        $meal = Meal::with(['mealType', 'cuisine'])
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        return [
+            'id' => $meal->id,
+            'name' => $meal->name,
+            'meal_type' => $meal->mealType->name,
+            'cuisine' => $meal->cuisine->name,
+            'portion' => $meal->portions,
+            'slug' => $meal->slug,
+        ];
     }
 }
