@@ -200,3 +200,99 @@ GET {{domain}}/meals/classic-pesto
     ]
 }
 ```
+
+### **`Search For A Meal`**
+
+Retrieves a list of meals that include the given search string
+
+**End Point:**
+
+```
+GET /search-meals
+```
+
+**Query Parameters**
+
+| Parameter | Type | Required | Default | Description |
+| --- | --- | :---: | :---: | --- |
+| search | string | yes |  n/a | Use the search parameter to filter down meals based on name |
+
+
+**Behaviour**
+
+Use a piece of the name of the meal you're searching for in the search parameter of the URL
+
+- if the search parameter isn't included, a 422 error will be generated with the following response
+
+```json
+{
+    "message": "The search field is required.",
+    "errors": {
+        "search": [
+            "The search field is required."
+        ]
+    }
+}
+```
+
+- If the search parameter doesn't find any matching results, a pagination object will be returned but the data array inside of it will be empty
+
+**Example Request**
+
+```
+GET {{domain}}/search-meals?search=clas
+```
+
+Or, you can also use multiple words by separating them with `%`
+
+```
+GET {{domain}}/search-meals?search=classic%pe
+```
+
+**Example Response**
+
+```json
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": 2,
+            "name": "Classic Pesto",
+            "meal_type": "Sauce",
+            "cuisine": "Italian",
+            "portion": "Yields 3/4 Cup, serving size: 1 tablespoon",
+            "slug": "classic-pesto"
+        }
+    ],
+    "first_page_url": "{{domain}}/search-meals?page=1",
+    "from": 1,
+    "last_page": 1,
+    "last_page_url": "{{domain}}/search-meals?page=1",
+    "links": [
+        {
+            "url": null,
+            "label": "&laquo; Previous",
+            "page": null,
+            "active": false
+        },
+        {
+            "url": "{{domain}}/search-meals?page=1",
+            "label": "1",
+            "page": 1,
+            "active": true
+        },
+        {
+            "url": null,
+            "label": "Next &raquo;",
+            "page": null,
+            "active": false
+        }
+    ],
+    "next_page_url": null,
+    "path": "{{domain}}/search-meals",
+    "per_page": 15,
+    "prev_page_url": null,
+    "to": 1,
+    "total": 1
+}
+```
