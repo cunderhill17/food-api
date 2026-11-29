@@ -39,8 +39,8 @@ class MealRepository implements MealRepositoryInterface
         $mealObject = [
             'id' => $meal->id,
             'name' => $meal->name,
-            'meal_type' => $meal->mealType->name,
-            'cuisine' => $meal->cuisine->name,
+            'meal_type' => $meal->mealType?->name,
+            'cuisine' => $meal->cuisine?->name,
             'portion' => $meal->portions,
             'slug' => $meal->slug,
             'instructions' => $meal->instructions->map(function ($item) {
@@ -54,9 +54,9 @@ class MealRepository implements MealRepositoryInterface
                 return [
                     'id' => $item->id,
                     'quantity' => $item->quantity,
-                    'measurement' => $item->measurement->name,
-                    'ingredient_variant' => $item->ingredientVariant->variant->name,
-                    'ingredient' => $item->ingredientVariant->ingredient->name,
+                    'measurement' => $item->measurement?->name,
+                    'ingredient_variant' => $item->ingredientVariant?->variant?->name,
+                    'ingredient' => $item->ingredientVariant?->ingredient?->name,
                 ];
             }),
         ];
