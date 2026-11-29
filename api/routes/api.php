@@ -6,3 +6,4 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('meals', [MealController::class, 'index']);
 Route::get('meals/{slug}', [MealController::class, 'show']);
+Route::get('search-meals', [MealController::class, 'searchForMeal']);

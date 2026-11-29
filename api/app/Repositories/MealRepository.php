@@ -64,4 +64,25 @@ class MealRepository implements MealRepositoryInterface
 
         return $mealObject;
     }
+
+    public function searchMeals(string $searchString): LengthAwarePaginator
+    {
+        $searchQuery = $searchString . '*';
+
+        $meal = Meal::with(['mealType', 'cuisine'])
+            ->whereFullText('name', $searchQuery, ['mode' => 'boolean'])
+            ->paginate()
+            ->through(function ($meal) {
+                return [
+                    'id' => $meal->id,
+                    'name' => $meal->name,
+                    'meal_type' => $meal->mealType->name,
+                    'cuisine' => $meal->cuisine->name,
+                    'portion' => $meal->portions,
+                    'slug' => $meal->slug,
+                ];
+            });
+
+        return $meal;
+    }
 }

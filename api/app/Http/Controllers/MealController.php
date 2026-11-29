@@ -47,4 +47,17 @@ class MealController extends Controller
             $this->mealRepository->getSingleMeal($slug)
         );
     }
+
+    public function searchForMeal(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'search' => 'required|string|max:100'
+        ]);
+
+        $validatedSearch = $validated['search'];
+
+        return response()->json(
+            $this->mealRepository->searchMeals($validatedSearch)
+        );
+    }
 }
