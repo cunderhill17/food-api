@@ -301,3 +301,81 @@ GET {{domain}}/search-meals?search=classic%25pe
     "total": 1
 }
 ```
+
+### **`Filter Meals`**
+
+Retrieve a paginated list of available meals filtered by cuisine, meal type, or both
+
+**End Point:**
+
+```
+GET /filter-meals
+```
+
+**Query Parameters**
+
+| Parameter | Type | Required | Default | Description |
+| --- | --- | :---: | :---: | --- |
+| cuisine | string | no |  none | Filters available meals by provided query term |
+| mealType | string | no |  none | Filters available meals by provided query term |
+
+**Behaviour**
+
+Users can filter meals by specifying a cuisine, meal type or both in the query parameters
+
+- if both filters are omitted, the response defaults to a paginated list of all meals, still with a maximum of 15 items per page
+- if a query parameter is provided that is neither `cuisine` or `mealType`, it will default to no parameters and again provide a paginated list of all meals.
+
+**Example Request**
+
+```
+GET {{domain}}/filter-meals?cuisine=Italian
+```
+
+**Example Response**
+
+```json
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": 2,
+            "name": "Classic Pesto",
+            "meal_type": "Sauce",
+            "cuisine": "Italian",
+            "portion": "Yields 3/4 Cup, serving size: 1 tablespoon",
+            "slug": "classic-pesto"
+        }
+    ],
+    "first_page_url": "{{domain}}/filter-meals?page=1",
+    "from": 1,
+    "last_page": 1,
+    "last_page_url": "{{domain}}/filter-meals?page=1",
+    "links": [
+        {
+            "url": null,
+            "label": "&laquo; Previous",
+            "page": null,
+            "active": false
+        },
+        {
+            "url": "{{domain}}/filter-meals?page=1",
+            "label": "1",
+            "page": 1,
+            "active": true
+        },
+        {
+            "url": null,
+            "label": "Next &raquo;",
+            "page": null,
+            "active": false
+        }
+    ],
+    "next_page_url": null,
+    "path": "{{domain}}/filter-meals",
+    "per_page": 15,
+    "prev_page_url": null,
+    "to": 1,
+    "total": 1
+}
+```
