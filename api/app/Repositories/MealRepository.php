@@ -29,19 +29,31 @@ class MealRepository implements MealRepositoryInterface
         $meal = Meal::with([
             'mealType', 
             'cuisine',
-            'instructions'
+            'instructions',
+            'mealIngredients.measurement',
+            'mealIngredients.ingredientVariant'
         ])
             ->where('slug', $slug)
             ->firstOrFail();
 
-        return [
+        $mealObject = [
             'id' => $meal->id,
             'name' => $meal->name,
             'meal_type' => $meal->mealType->name,
             'cuisine' => $meal->cuisine->name,
             'portion' => $meal->portions,
             'slug' => $meal->slug,
-            'instructions' => $meal->instructions
+            'instructions' => $meal->instructions,
+            'meal_ingredients' => $meal->mealIngredients->map(function ($item) {
+                return [
+                    'id' => $item->id,
+                    'quantity' => $item->quantity,
+                    'measurement' => $item->measurement->name,
+                    'ingredient_variant' => $item->ingredient_variant_id,
+                ];
+            }),
         ];
+
+        return $mealObject;
     }
 }
