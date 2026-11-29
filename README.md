@@ -1,10 +1,13 @@
 # Food API
 
+The `Food API` provides endpoints that allow users to retrieve a list of meals, filter meals based on specific criteria, search for meals by name or keyword, and access detailed information about individual meals.
 
 ## Table of Contents
 
+1. [API Routes](#API-Routes)
 
-## API Routes: 
+
+## API Routes 
 
 ### **`Get All Meals`**
 
