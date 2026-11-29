@@ -20,4 +20,9 @@ class Meal extends Model
     {
         return $this->hasMany(Instruction::class);
     }
+
+    public function mealIngredients()
+    {
+        return $this->hasMany(MealIngredient::class);
+    }
 }
