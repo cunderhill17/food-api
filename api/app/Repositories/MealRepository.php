@@ -26,7 +26,11 @@ class MealRepository implements MealRepositoryInterface
 
     public function getSingleMeal(string $slug)
     {
-        $meal = Meal::with(['mealType', 'cuisine'])
+        $meal = Meal::with([
+            'mealType', 
+            'cuisine',
+            'instructions'
+        ])
             ->where('slug', $slug)
             ->firstOrFail();
 
@@ -37,6 +41,7 @@ class MealRepository implements MealRepositoryInterface
             'cuisine' => $meal->cuisine->name,
             'portion' => $meal->portions,
             'slug' => $meal->slug,
+            'instructions' => $meal->instructions
         ];
     }
 }

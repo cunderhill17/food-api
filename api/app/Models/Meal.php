@@ -15,4 +15,9 @@ class Meal extends Model
     {
         return $this->belongsTo(Cuisine::class);
     }
+
+    public function instructions()
+    {
+        return $this->hasMany(Instruction::class);
+    }
 }
