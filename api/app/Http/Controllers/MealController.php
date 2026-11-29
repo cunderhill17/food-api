@@ -60,4 +60,16 @@ class MealController extends Controller
             $this->mealRepository->searchMeals($validatedSearch)
         );
     }
+
+    public function filterMeals(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'cuisine'  => 'nullable|string|max:100',
+            'mealType' => 'nullable|string|max:100',
+        ]);
+
+        return response()->json(
+            $this->mealRepository->filterMeals($validated)
+        );
+    }
 }

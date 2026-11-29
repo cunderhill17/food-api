@@ -85,4 +85,36 @@ class MealRepository implements MealRepositoryInterface
 
         return $meal;
     }
+
+    public function filterMeals(array $filterList)
+    {
+        $cuisine = $filterList['cuisine'] ?? "";
+        $mealType = $filterList['mealType'] ?? "";
+
+        $meal = Meal::with(['mealType', 'cuisine'])
+            ->when($mealType, function ($query) use ($mealType) {
+                $query->whereHas('mealType', function($q) use ($mealType) {
+                    $q->where('name', '=', $mealType);
+                });
+            })
+            ->when($cuisine, function ($query) use ($cuisine) {
+                $query->whereHas('cuisine', function($q) use ($cuisine) {
+                    $q->where('name', '=', $cuisine);
+                });
+            })
+            ->paginate()
+            ->through(function ($meal) {
+                return [
+                    'id' => $meal->id,
+                    'name' => $meal->name,
+                    'meal_type' => $meal->mealType->name,
+                    'cuisine' => $meal->cuisine->name,
+                    'portion' => $meal->portions,
+                    'slug' => $meal->slug,
+                ];
+            });
+
+        return $meal;
+
+    }
 }
