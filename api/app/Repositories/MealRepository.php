@@ -24,7 +24,7 @@ class MealRepository implements MealRepositoryInterface
             });
     }
 
-    public function getSingleMeal(string $slug)
+    public function getSingleMeal(string $slug): array
     {
         $meal = Meal::with([
             'mealType', 
