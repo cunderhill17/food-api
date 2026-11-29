@@ -6,9 +6,9 @@
 
 ## API Routes: 
 
-### **`Get All Recipes`**
+### **`Get All Meals`**
 
-Retrieve a list of all available recipes
+Retrieve a paginated list of available meals
 
 **End Point:**
 
@@ -20,11 +20,11 @@ GET /meals
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | :---: | :---: | --- |
-| per_page | integer | no |  15 | Number of recipes to return per page. Accepts values between 1 and 100 |
+| per_page | integer | no |  15 | Number of meals to return per page. Accepts values between 1 and 100 |
 
 **Behaviour**
 
-Users select between 1 and 100 to determine the max number of results returned on a single page
+Users can specify how many meals they'd like to view per page with a minimum of 1 and a maximum of 100
 
 - if omitted, the results default to 15 per page
 - if a value outside of the range 1-100 or a non-integer value is provided, it will default to 15
@@ -104,7 +104,7 @@ GET {{domain}}/meals?per_page=3
 
 ### **`Get Single Meal`**
 
-Retrieve a specific meal using the corresponding `slug`
+Retrieve a single meal using its unique `slug`
 
 **End Point:**
 
@@ -112,18 +112,19 @@ Retrieve a specific meal using the corresponding `slug`
 GET /meals/{slug}
 ```
 
-**Query Parameters**
+**Path Parameters**
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | :---: | :---: | --- |
-| {slug} | string | yes |  n/a | Use the meals corresponding slug line to retrieve more detailed information about the meal |
+| {slug} | string | yes |  n/a | Use the meals corresponding slug to retrieve more detailed information about the meal |
 
 
 **Behaviour**
 
 Users can use the meals corresponding slug line to retrieve more detailed information about a specific meal
 
-- if omitted, the results will default to the `get all meals` route which is the same route without the `slug` appended to the end
+- if omitted, the corresponding URL will match the `get all meals` route and that end point will be fetched instead
+- If a number or a non-matching slug is provided, a 404 error will be returned
 
 
 **Example Request**
@@ -203,7 +204,7 @@ GET {{domain}}/meals/classic-pesto
 
 ### **`Search For A Meal`**
 
-Retrieves a list of meals that include the given search string
+Retrieves a paginated list of meals whose names match the provided search term
 
 **End Point:**
 
@@ -220,7 +221,7 @@ GET /search-meals
 
 **Behaviour**
 
-Use a piece of the name of the meal you're searching for in the search parameter of the URL
+Provide a search term containing part of or the entire name of the meal you're searching for in the search query parameter
 
 - if the search parameter isn't included, a 422 error will be generated with the following response
 
@@ -235,7 +236,7 @@ Use a piece of the name of the meal you're searching for in the search parameter
 }
 ```
 
-- If the search parameter doesn't find any matching results, a pagination object will be returned but the data array inside of it will be empty
+- If no matching meals are found, a pagination object will still be returned but it's data array will be empty
 
 **Example Request**
 
@@ -243,10 +244,14 @@ Use a piece of the name of the meal you're searching for in the search parameter
 GET {{domain}}/search-meals?search=clas
 ```
 
-Or, you can also use multiple words by separating them with `%`
+Multiple search terms can be provided by separting them with `%`. The `%` character can be supplied directly or URL-encoded as `%25`
 
 ```
 GET {{domain}}/search-meals?search=classic%pe
+```
+
+```
+GET {{domain}}/search-meals?search=classic%25pe
 ```
 
 **Example Response**
