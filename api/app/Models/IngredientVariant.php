@@ -10,4 +10,14 @@ class IngredientVariant extends Model
     {
         return $this->hasMany(MealIngredient::class);
     }
+
+    public function ingredient()
+    {
+        return $this->belongsTo(Ingredient::class);
+    }
+
+    public function variant()
+    {
+        return $this->belongsTo(Variant::class);
+    }
 }
