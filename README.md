@@ -1,14 +1,17 @@
 # Food API
 
+The `Food API` provides endpoints that allow users to retrieve a list of meals, filter meals based on specific criteria, search for meals by name or keyword, and access detailed information about individual meals.
 
 ## Table of Contents
 
+1. [API Routes](#API-Routes)
 
-## API Routes: 
 
-### `Get All Recipes`
+## API Routes 
 
-Retrieve a list of all available recipes
+### **`Get All Meals`**
+
+Retrieve a paginated list of available meals
 
 **End Point:**
 
@@ -20,11 +23,11 @@ GET /meals
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | :---: | :---: | --- |
-| per_page | integer | no |  15 | Number of recipes to return per page. Accepts values between 1 and 100 |
+| per_page | integer | no |  15 | Number of meals to return per page. Accepts values between 1 and 100 |
 
 **Behaviour**
 
-Users select between 1 and 100 to determine the max number of results returned on a single page
+Users can specify how many meals they'd like to view per page with a minimum of 1 and a maximum of 100
 
 - if omitted, the results default to 15 per page
 - if a value outside of the range 1-100 or a non-integer value is provided, it will default to 15
@@ -99,5 +102,283 @@ GET {{domain}}/meals?per_page=3
     "prev_page_url": null,
     "to": 3,
     "total": 5
+}
+```
+
+### **`Get Single Meal`**
+
+Retrieve a single meal using its unique `slug`
+
+**End Point:**
+
+```
+GET /meals/{slug}
+```
+
+**Path Parameters**
+
+| Parameter | Type | Required | Default | Description |
+| --- | --- | :---: | :---: | --- |
+| {slug} | string | yes |  n/a | Use the meals corresponding slug to retrieve more detailed information about the meal |
+
+
+**Behaviour**
+
+Users can use the meals corresponding slug line to retrieve more detailed information about a specific meal
+
+- if omitted, the corresponding URL will match the `get all meals` route and that end point will be fetched instead
+- If a number or a non-matching slug is provided, a 404 error will be returned
+
+
+**Example Request**
+
+```
+GET {{domain}}/meals/classic-pesto
+```
+
+**Example Response**
+
+```json
+{
+    "id": 2,
+    "name": "Classic Pesto",
+    "meal_type": "Sauce",
+    "cuisine": "Italian",
+    "portion": "Yields 3/4 Cup, serving size: 1 tablespoon",
+    "slug": "classic-pesto",
+    "instructions": [
+        {
+            "id": 4,
+            "order": 1,
+            "instruction": "Drop nuts and garlic through food chute with food processor on; process until minced"
+        },
+        {
+            "id": 5,
+            "order": 2,
+            "instruction": "Add oil; pulse 3 times. Add basil cheese, and salt; process until finely minced, scraping sides of bowl once"
+        }
+    ],
+    "meal_ingredients": [
+        {
+            "id": 10,
+            "quantity": "2.00",
+            "measurement": "Tablespoon (tbsp)",
+            "ingredient_variant": "Chopped",
+            "ingredient": "Walnuts"
+        },
+        {
+            "id": 11,
+            "quantity": "2.00",
+            "measurement": "Clove",
+            "ingredient_variant": "Peeled",
+            "ingredient": "Garlic"
+        },
+        {
+            "id": 12,
+            "quantity": "3.00",
+            "measurement": "Tablespoon (tbsp)",
+            "ingredient_variant": "Extra-Virgin",
+            "ingredient": "Olive Oil"
+        },
+        {
+            "id": 13,
+            "quantity": "4.00",
+            "measurement": "Cup (c)",
+            "ingredient_variant": "Fresh",
+            "ingredient": "Basil"
+        },
+        {
+            "id": 14,
+            "quantity": "0.50",
+            "measurement": "Cup (c)",
+            "ingredient_variant": "Grated",
+            "ingredient": "Parmesan"
+        },
+        {
+            "id": 15,
+            "quantity": "0.25",
+            "measurement": "Teaspoon (tsp)",
+            "ingredient_variant": "plain",
+            "ingredient": "Salt"
+        }
+    ]
+}
+```
+
+### **`Search For A Meal`**
+
+Retrieves a paginated list of meals whose names match the provided search term
+
+**End Point:**
+
+```
+GET /search-meals
+```
+
+**Query Parameters**
+
+| Parameter | Type | Required | Default | Description |
+| --- | --- | :---: | :---: | --- |
+| search | string | yes |  n/a | Use the search parameter to filter down meals based on name |
+
+
+**Behaviour**
+
+Provide a search term containing part of or the entire name of the meal you're searching for in the search query parameter
+
+- if the search parameter isn't included, a 422 error will be generated with the following response
+
+```json
+{
+    "message": "The search field is required.",
+    "errors": {
+        "search": [
+            "The search field is required."
+        ]
+    }
+}
+```
+
+- If no matching meals are found, a pagination object will still be returned but it's data array will be empty
+
+**Example Request**
+
+```
+GET {{domain}}/search-meals?search=clas
+```
+
+Multiple search terms can be provided by separting them with `%`. The `%` character can be supplied directly or URL-encoded as `%25`
+
+```
+GET {{domain}}/search-meals?search=classic%pe
+```
+
+```
+GET {{domain}}/search-meals?search=classic%25pe
+```
+
+**Example Response**
+
+```json
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": 2,
+            "name": "Classic Pesto",
+            "meal_type": "Sauce",
+            "cuisine": "Italian",
+            "portion": "Yields 3/4 Cup, serving size: 1 tablespoon",
+            "slug": "classic-pesto"
+        }
+    ],
+    "first_page_url": "{{domain}}/search-meals?page=1",
+    "from": 1,
+    "last_page": 1,
+    "last_page_url": "{{domain}}/search-meals?page=1",
+    "links": [
+        {
+            "url": null,
+            "label": "&laquo; Previous",
+            "page": null,
+            "active": false
+        },
+        {
+            "url": "{{domain}}/search-meals?page=1",
+            "label": "1",
+            "page": 1,
+            "active": true
+        },
+        {
+            "url": null,
+            "label": "Next &raquo;",
+            "page": null,
+            "active": false
+        }
+    ],
+    "next_page_url": null,
+    "path": "{{domain}}/search-meals",
+    "per_page": 15,
+    "prev_page_url": null,
+    "to": 1,
+    "total": 1
+}
+```
+
+### **`Filter Meals`**
+
+Retrieve a paginated list of available meals filtered by cuisine, meal type, or both
+
+**End Point:**
+
+```
+GET /filter-meals
+```
+
+**Query Parameters**
+
+| Parameter | Type | Required | Default | Description |
+| --- | --- | :---: | :---: | --- |
+| cuisine | string | no |  none | Filters available meals by provided query term |
+| mealType | string | no |  none | Filters available meals by provided query term |
+
+**Behaviour**
+
+Users can filter meals by specifying a cuisine, meal type or both in the query parameters
+
+- if both filters are omitted, the response defaults to a paginated list of all meals, still with a maximum of 15 items per page
+- if a query parameter is provided that is neither `cuisine` or `mealType`, it will default to no parameters and again provide a paginated list of all meals.
+
+**Example Request**
+
+```
+GET {{domain}}/filter-meals?cuisine=Italian
+```
+
+**Example Response**
+
+```json
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": 2,
+            "name": "Classic Pesto",
+            "meal_type": "Sauce",
+            "cuisine": "Italian",
+            "portion": "Yields 3/4 Cup, serving size: 1 tablespoon",
+            "slug": "classic-pesto"
+        }
+    ],
+    "first_page_url": "{{domain}}/filter-meals?page=1",
+    "from": 1,
+    "last_page": 1,
+    "last_page_url": "{{domain}}/filter-meals?page=1",
+    "links": [
+        {
+            "url": null,
+            "label": "&laquo; Previous",
+            "page": null,
+            "active": false
+        },
+        {
+            "url": "{{domain}}/filter-meals?page=1",
+            "label": "1",
+            "page": 1,
+            "active": true
+        },
+        {
+            "url": null,
+            "label": "Next &raquo;",
+            "page": null,
+            "active": false
+        }
+    ],
+    "next_page_url": null,
+    "path": "{{domain}}/filter-meals",
+    "per_page": 15,
+    "prev_page_url": null,
+    "to": 1,
+    "total": 1
 }
 ```
