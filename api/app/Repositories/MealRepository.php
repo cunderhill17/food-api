@@ -4,11 +4,12 @@ namespace App\Repositories;
 
 use App\Interfaces\MealRepositoryInterface;
 use App\Models\Meal;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Override;
 
 class MealRepository implements MealRepositoryInterface
 {
-    public function getAllMeals(int $perPage) 
+    public function getAllMeals(int $perPage): LengthAwarePaginator 
     {
         return Meal::with(['mealType', 'cuisine'])
             ->paginate($perPage)
