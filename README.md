@@ -5,6 +5,12 @@ The `Food API` provides endpoints that allow users to retrieve a list of meals, 
 ## Table of Contents
 
 1. [API Routes](#API-Routes)
+    - [Get All Meals](#Get-All-Meals)
+    - [Get A Single Meal](#Get-Single-Meal)
+    - [Search Meals](#Search-For-A-Meal)
+    - [Filter Meals](#Filter-Meals)
+    - [Get All Cuisines](#Get-All-Cuisines)
+    - [Get All Meal Types](#Get-All-Meal-Types)
 
 
 ## API Routes 
@@ -382,3 +388,154 @@ GET {{domain}}/filter-meals?cuisine=Italian
     "total": 1
 }
 ```
+
+### **`Get All Cuisines`**
+
+Retrieve a list of all available cuisines
+
+**End Point:**
+
+```
+GET /cuisines
+```
+
+**Query Parameters**
+
+Not Applicable
+
+**Behaviour**
+
+Not Applicable
+
+**Example Request**
+
+```
+GET {{domain}}/cuisines
+```
+
+**Example Response**
+
+```json
+[
+    {
+        "id": 1,
+        "cuisine": "Polish"
+    },
+    {
+        "id": 2,
+        "cuisine": "Italian"
+    },
+    {
+        "id": 3,
+        "cuisine": "Chinese"
+    },
+    {
+        "id": 4,
+        "cuisine": "Japanese"
+    },
+    {
+        "id": 5,
+        "cuisine": "Korean"
+    },
+    {
+        "id": 6,
+        "cuisine": "Thai"
+    },
+    {
+        "id": 7,
+        "cuisine": "Vietnamese"
+    },
+    {
+        "id": 8,
+        "cuisine": "Indian"
+    },
+    {
+        "id": 9,
+        "cuisine": "Pakistani"
+    },
+    {
+        "id": 10,
+        "cuisine": "Lebanese"
+    },
+]
+```
+
+**Use Case**
+
+`Cuisine` is one of the ways that meals can be filtered. By using the data returned by the `cuisines` endpoint, you guarentee that any cuisine you filter by is spelled properly and uses the proper capitalization. 
+
+
+### **`Get All Meal Types`**
+
+Retrieve a list of all available meal types
+
+**End Point:**
+
+```
+GET /meal-types
+```
+
+**Query Parameters**
+
+Not Applicable
+
+**Behaviour**
+
+Not Applicable
+
+**Example Request**
+
+```
+GET {{domain}}/meal-types
+```
+
+**Example Response**
+
+```json
+[
+    {
+        "id": 1,
+        "meal_type": "Pasta"
+    },
+    {
+        "id": 2,
+        "meal_type": "Seafood"
+    },
+    {
+        "id": 3,
+        "meal_type": "Salad"
+    },
+    {
+        "id": 4,
+        "meal_type": "Sandwich"
+    },
+    {
+        "id": 5,
+        "meal_type": "Burger"
+    },
+    {
+        "id": 6,
+        "meal_type": "Pizza"
+    },
+    {
+        "id": 7,
+        "meal_type": "Soup"
+    },
+    {
+        "id": 8,
+        "meal_type": "Stew"
+    },
+    {
+        "id": 9,
+        "meal_type": "Stir-Fry"
+    },
+    {
+        "id": 10,
+        "meal_type": "Casserole"
+    },
+]
+```
+
+**Use Case**
+
+`Meal types` is one of the ways that meals can be filtered. By using the data returned by the `meal-types` endpoint, you guarentee that any meal type you filter by is spelled properly and uses the proper capitalization. 
