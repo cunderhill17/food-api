@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Interfaces\CuisineRepositoryInterface;
 use App\Interfaces\MealRepositoryInterface;
+use App\Repositories\CuisineRepository;
 use App\Repositories\MealRepository;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -19,6 +21,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             MealRepositoryInterface::class,
             MealRepository::class
+        );
+
+        $this->app->bind(
+            CuisineRepositoryInterface::class,
+            CuisineRepository::class
         );
     }
 
