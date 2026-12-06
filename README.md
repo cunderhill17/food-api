@@ -1,16 +1,73 @@
 # Food API
 
-The `Food API` provides endpoints that allow users to retrieve a list of meals, filter meals based on specific criteria, search for meals by name or keyword, and access detailed information about individual meals.
+The `Food API` provides endpoints that allow users to retrieve a list of meals, filter meals based on specific criteria, search for meals by name, and access detailed information about individual meals.
 
 ## Table of Contents
 
-1. [API Routes](#API-Routes)
+1. [Application Requirements](#Application-Requirements)
+2. [Languages Used](#Languages-Used)
+3. [Installation](#Installation)
+4. [Usage](#Usage)
+5. [API Routes](#API-Routes)
     - [Get All Meals](#Get-All-Meals)
     - [Get A Single Meal](#Get-Single-Meal)
     - [Search Meals](#Search-For-A-Meal)
     - [Filter Meals](#Filter-Meals)
     - [Get All Cuisines](#Get-All-Cuisines)
     - [Get All Meal Types](#Get-All-Meal-Types)
+
+
+## Application Requirements
+
+- Composer
+- Xampp
+- Visual Studio Code (IDE)
+- Postman (Testing Routes)
+
+
+## Languages Used
+
+- PHP (Laravel)
+- MySQL
+
+
+## Installation 
+
+1. download or clone the project from GitHub to your local machine 
+2. In order to run the project (the way it was set up) please ensure you have all software installed according to the above section tech / spec requirements. 
+    - You can check if you have php and composer installed using the following commands in the terminal 
+    - `php -v` and `composer -v`
+    - If you're using XAMPP, MAMP or WAMP, PHP is included as part of the installation. However, you may need to add the PHP installation directory to your system's PATH environment variable before you can run PHP commands directly from the terminal 
+    - to install composer you can use `https://getcomposer.org/Composer-Setup.exe` and follow the setup instructions
+    - You may have to set up the path for PHP in your `environment variables`
+        - `C:\xampp\php`
+3. Once everything is properly installed, you can open the project in visual studio code 
+4. Open a `terminal` on your computer and navigate to the backend folder within the project. Then run the command `composer install`
+5. Afterward, create a copy of the `.env.example` file and rename it `.env` using the command:
+    - `copy .env.example .env`
+6. In the newly created `.env` file, you'll need to set up the database
+    - if you want it to match with the `.sql` import, the database should be called `food_api`
+
+```
+DB_CONNECTION=mysql
+DB_HOST=[you need to fill in this]
+DB_PORT=[you need to fill in this]
+DB_DATABASE=food_api
+DB_USERNAME=[you need to fill in this]
+DB_PASSWORD=[you need to fill in this]
+```
+
+7. You'll also need to generate the `APP_KEY` using `php artisan key:generate`
+8. After all the dependencies have been installed, you'll want to import the `.sql` file into database in `phpMyAdmin` accessible through either xampp/wamp/mamp server that you're using. The most recent .sql file has been included in under `docs/database`
+
+Then it's time to run the project. 
+
+## Usage
+
+1. Ensure that MySQL is running 
+2. Navigate to the backend folder in your computer terminal and run the command `php artisan serve`
+3. You can then test the various routes documented below in `Postman`
+    - the `{{domain}}` is a combination of the URL returned after running `php artisan serve` and `/api`
 
 
 ## API Routes 
@@ -246,6 +303,7 @@ Provide a search term containing part of or the entire name of the meal you're s
 ```
 
 - If no matching meals are found, a pagination object will still be returned but it's data array will be empty
+- While this returns a paginated object similar to `get all meals` it doesn't accept the parameter `per_page`
 
 **Example Request**
 
@@ -253,7 +311,7 @@ Provide a search term containing part of or the entire name of the meal you're s
 GET {{domain}}/search-meals?search=clas
 ```
 
-Multiple search terms can be provided by separting them with `%`. The `%` character can be supplied directly or URL-encoded as `%25`
+Multi-word names can be provided by separating them with `%`. The `%` character can be supplied directly or URL-encoded as `%25`
 
 ```
 GET {{domain}}/search-meals?search=classic%pe
@@ -334,6 +392,7 @@ Users can filter meals by specifying a cuisine, meal type or both in the query p
 
 - if both filters are omitted, the response defaults to a paginated list of all meals, still with a maximum of 15 items per page
 - if a query parameter is provided that is neither `cuisine` or `mealType`, it will default to no parameters and again provide a paginated list of all meals.
+- While this returns a paginated object similar to `get all meals` it doesn't accept the parameter `per_page`
 
 **Example Request**
 
@@ -456,13 +515,13 @@ GET {{domain}}/cuisines
     {
         "id": 10,
         "cuisine": "Lebanese"
-    },
+    }
 ]
 ```
 
 **Use Case**
 
-`Cuisine` is one of the ways that meals can be filtered. By using the data returned by the `cuisines` endpoint, you guarentee that any cuisine you filter by is spelled properly and uses the proper capitalization. 
+`Cuisine` is one of the ways that meals can be filtered. By using the data returned by the `cuisines` endpoint, you guarantee that any cuisine you filter by is spelled properly and uses the proper capitalization. 
 
 
 ### **`Get All Meal Types`**
@@ -532,10 +591,10 @@ GET {{domain}}/meal-types
     {
         "id": 10,
         "meal_type": "Casserole"
-    },
+    }
 ]
 ```
 
 **Use Case**
 
-`Meal types` is one of the ways that meals can be filtered. By using the data returned by the `meal-types` endpoint, you guarentee that any meal type you filter by is spelled properly and uses the proper capitalization. 
+`Meal types` is one of the ways that meals can be filtered. By using the data returned by the `meal-types` endpoint, you guarantee that any meal type you filter by is spelled properly and uses the proper capitalization. 

@@ -31,7 +31,6 @@ class MealRepository implements MealRepositoryInterface
             'mealType', 
             'cuisine',
             'instructions',
-            'mealIngredients.measurement',
             'mealIngredients.ingredientVariant'
         ])
             ->where('slug', $slug)
@@ -55,7 +54,8 @@ class MealRepository implements MealRepositoryInterface
                 return [
                     'id' => $item->id,
                     'quantity' => $item->quantity,
-                    'measurement' => $item->measurement?->name,
+                    'measurement_quantity' => $item->measurement_quantity,
+                    'measurement' => $item->measurement,
                     'ingredient_variant' => $item->ingredientVariant?->variant?->name,
                     'ingredient' => $item->ingredientVariant?->ingredient?->name,
                 ];
