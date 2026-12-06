@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 28, 2026 at 01:40 AM
+-- Generation Time: Dec 06, 2026 at 05:26 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -32,6 +32,22 @@ CREATE TABLE `cache` (
   `value` mediumtext NOT NULL,
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `cache`
+--
+
+INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
+('laravel-cache-01d069c16f2c0043e3d8e25ec9d252b6', 'i:1;', 1796574186),
+('laravel-cache-01d069c16f2c0043e3d8e25ec9d252b6:timer', 'i:1796574186;', 1796574186),
+('laravel-cache-0bb415e2e1e4d29006b686cadf0dd777', 'i:5;', 1796659815),
+('laravel-cache-0bb415e2e1e4d29006b686cadf0dd777:timer', 'i:1796659815;', 1796659815),
+('laravel-cache-8a5da52ed126447d359e70c05721a8aa', 'i:5;', 1796659815),
+('laravel-cache-8a5da52ed126447d359e70c05721a8aa:timer', 'i:1796659815;', 1796659815),
+('laravel-cache-a75f3f172bfb296f2e10cbfc6dfc1883', 'i:3;', 1796223178),
+('laravel-cache-a75f3f172bfb296f2e10cbfc6dfc1883:timer', 'i:1796223178;', 1796223178),
+('laravel-cache-ef6f3ccac997f36ff85716c908af0c82', 'i:1;', 1796574127),
+('laravel-cache-ef6f3ccac997f36ff85716c908af0c82:timer', 'i:1796574127;', 1796574127);
 
 -- --------------------------------------------------------
 
@@ -635,62 +651,58 @@ INSERT INTO `meal_dietary_restrictions` (`id`, `meal_id`, `dietary_restriction_i
 
 CREATE TABLE `meal_ingredients` (
   `id` bigint(20) UNSIGNED NOT NULL,
-  `measurement_id` bigint(20) UNSIGNED NOT NULL,
   `meal_id` bigint(20) UNSIGNED NOT NULL,
+  `measurement` enum('Teaspoon (tsp)','Tablespoon (tbsp)','Fluid ounce (fl oz)','Cup (c)','Pint (pt','Quart (qt)','Gallon (gal)','Milliliter (mL)','Litre (L)','Milligram (mg)','Gram (g)','Kilogam (kg)','Ounce (oz)','Pound (lb)','Slice','Clove','Cube','Chunk','Stalk','Bunch','Single','Piece') DEFAULT NULL,
   `ingredient_variant_id` bigint(20) UNSIGNED NOT NULL,
   `quantity` decimal(8,2) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `measurement_quantity` decimal(8,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `meal_ingredients`
 --
 
-INSERT INTO `meal_ingredients` (`id`, `measurement_id`, `meal_id`, `ingredient_variant_id`, `quantity`, `created_at`, `updated_at`) VALUES
-(1, 13, 1, 1, 15.50, NULL, NULL),
-(2, 13, 1, 1, 15.50, NULL, NULL),
-(3, 16, 1, 2, 2.00, NULL, NULL),
-(4, 4, 1, 3, 0.50, NULL, NULL),
-(5, 4, 1, 4, 0.25, NULL, NULL),
-(6, 2, 1, 5, 3.00, NULL, NULL),
-(7, 2, 1, 6, 2.00, NULL, NULL),
-(8, 1, 1, 7, 0.75, NULL, NULL),
-(9, 1, 1, 8, 0.25, NULL, NULL),
-(10, 2, 2, 13, 2.00, NULL, NULL),
-(11, 16, 2, 14, 2.00, NULL, NULL),
-(12, 2, 2, 6, 3.00, NULL, NULL),
-(13, 4, 2, 15, 4.00, NULL, NULL),
-(14, 4, 2, 16, 0.50, NULL, NULL),
-(15, 1, 2, 7, 0.25, NULL, NULL),
-(16, 4, 3, 17, 4.00, NULL, NULL),
-(17, 2, 3, 18, 3.00, NULL, NULL),
-(18, 2, 3, 18, 3.00, NULL, NULL),
-(19, 4, 3, 19, 0.25, NULL, NULL),
-(20, 4, 3, 20, 0.30, NULL, NULL),
-(21, 1, 3, 21, 0.25, NULL, NULL),
-(22, 2, 4, 22, 3.00, NULL, NULL),
-(23, 1, 4, 23, 1.00, NULL, NULL),
-(24, 1, 4, 24, 1.00, NULL, NULL),
-(25, 1, 4, 25, 0.50, NULL, NULL),
-(26, 1, 4, 26, 2.00, NULL, NULL),
-(27, 4, 4, 27, 7.00, NULL, NULL),
-(28, 4, 4, 28, 2.00, NULL, NULL),
-(29, 2, 4, 29, 2.00, NULL, NULL),
-(30, 1, 4, 30, 1.00, NULL, NULL),
-(31, 1, 4, 7, 0.25, NULL, NULL),
-(32, 1, 4, 31, 0.25, NULL, NULL),
-(33, 4, 5, 32, 0.25, NULL, NULL),
-(34, 2, 5, 33, 2.00, NULL, NULL),
-(35, 1, 5, 5, 1.00, NULL, NULL),
-(36, 1, 5, 31, 0.12, NULL, NULL),
-(37, 4, 5, 34, 0.75, NULL, NULL),
-(38, 13, 5, 35, 4.00, NULL, NULL),
-(39, 13, 5, 35, 4.00, NULL, NULL),
-(40, 13, 5, 35, 4.00, NULL, NULL),
-(41, 13, 5, 35, 4.00, NULL, NULL),
-(42, 21, 5, 36, 4.00, NULL, NULL),
-(43, 22, 5, 37, 8.00, NULL, NULL);
+INSERT INTO `meal_ingredients` (`id`, `meal_id`, `measurement`, `ingredient_variant_id`, `quantity`, `created_at`, `updated_at`, `measurement_quantity`) VALUES
+(1, 1, 'Ounce (oz)', 1, 2.00, NULL, NULL, 15.50),
+(3, 1, 'Clove', 2, 1.00, NULL, NULL, 2.00),
+(4, 1, 'Cup (c)', 3, 1.00, NULL, NULL, 0.50),
+(5, 1, 'Cup (c)', 4, 1.00, NULL, NULL, 0.25),
+(6, 1, 'Tablespoon (tbsp)', 5, 1.00, NULL, NULL, 3.00),
+(7, 1, 'Tablespoon (tbsp)', 6, 1.00, NULL, NULL, 2.00),
+(8, 1, 'Teaspoon (tsp)', 7, 1.00, NULL, NULL, 0.75),
+(9, 1, 'Teaspoon (tsp)', 8, 1.00, NULL, NULL, 0.25),
+(10, 2, 'Tablespoon (tbsp)', 13, 1.00, NULL, NULL, 2.00),
+(11, 2, 'Clove', 14, 1.00, NULL, NULL, 2.00),
+(12, 2, 'Tablespoon (tbsp)', 6, 1.00, NULL, NULL, 3.00),
+(13, 2, 'Cup (c)', 15, 1.00, NULL, NULL, 4.00),
+(14, 2, 'Cup (c)', 16, 1.00, NULL, NULL, 0.50),
+(15, 2, 'Teaspoon (tsp)', 7, 1.00, NULL, NULL, 0.25),
+(16, 3, 'Cup (c)', 17, 1.00, NULL, NULL, 4.00),
+(17, 3, 'Tablespoon (tbsp)', 18, 2.00, NULL, NULL, 3.00),
+(19, 3, 'Cup (c)', 19, 1.00, NULL, NULL, 0.25),
+(20, 3, 'Cup (c)', 20, 1.00, NULL, NULL, 0.30),
+(21, 3, 'Teaspoon (tsp)', 21, 1.00, NULL, NULL, 0.25),
+(22, 4, 'Tablespoon (tbsp)', 22, 1.00, NULL, NULL, 3.00),
+(23, 4, 'Teaspoon (tsp)', 23, 1.00, NULL, NULL, 1.00),
+(24, 4, 'Teaspoon (tsp)', 24, 1.00, NULL, NULL, 1.00),
+(25, 4, 'Teaspoon (tsp)', 25, 1.00, NULL, NULL, 0.50),
+(26, 4, 'Teaspoon (tsp)', 26, 1.00, NULL, NULL, 2.00),
+(27, 4, 'Cup (c)', 27, 1.00, NULL, NULL, 7.00),
+(28, 4, 'Cup (c)', 28, 1.00, NULL, NULL, 2.00),
+(29, 4, 'Tablespoon (tbsp)', 29, 1.00, NULL, NULL, 2.00),
+(30, 4, 'Teaspoon (tsp)', 30, 1.00, NULL, NULL, 1.00),
+(31, 4, 'Teaspoon (tsp)', 7, 1.00, NULL, NULL, 0.25),
+(32, 4, 'Teaspoon (tsp)', 31, 1.00, NULL, NULL, 0.25),
+(33, 5, 'Cup (c)', 32, 1.00, NULL, NULL, 0.25),
+(34, 5, 'Tablespoon (tbsp)', 33, 1.00, NULL, NULL, 2.00),
+(35, 5, 'Teaspoon (tsp)', 5, 1.00, NULL, NULL, 1.00),
+(36, 5, 'Teaspoon (tsp)', 31, 1.00, NULL, NULL, 0.12),
+(37, 5, 'Cup (c)', 34, 1.00, NULL, NULL, 0.75),
+(38, 5, 'Ounce (oz)', 35, 4.00, NULL, NULL, 4.00),
+(42, 5, 'Single', 36, 1.00, NULL, NULL, 4.00),
+(43, 5, 'Piece', 37, 1.00, NULL, NULL, 8.00);
 
 -- --------------------------------------------------------
 
@@ -770,47 +782,6 @@ INSERT INTO `meal_types` (`id`, `name`, `created_at`, `updated_at`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `measurements`
---
-
-CREATE TABLE `measurements` (
-  `id` bigint(20) UNSIGNED NOT NULL,
-  `name` varchar(255) NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `measurements`
---
-
-INSERT INTO `measurements` (`id`, `name`, `created_at`, `updated_at`) VALUES
-(1, 'Teaspoon (tsp)', NULL, NULL),
-(2, 'Tablespoon (tbsp)', NULL, NULL),
-(3, 'Fluid ounce (fl oz)', NULL, NULL),
-(4, 'Cup (c)', NULL, NULL),
-(5, 'Pint (pt)', NULL, NULL),
-(6, 'Quart (qt)', NULL, NULL),
-(7, 'Gallon (gal)', NULL, NULL),
-(8, 'Milliliter (mL)', NULL, NULL),
-(9, 'Litre (L)', NULL, NULL),
-(10, 'Milligram (mg)', NULL, NULL),
-(11, 'Gram (g)', NULL, NULL),
-(12, 'Kilogram (kg)', NULL, NULL),
-(13, 'Ounce (oz)', NULL, NULL),
-(14, 'Pound (lb)', NULL, NULL),
-(15, 'Slice', NULL, NULL),
-(16, 'Clove', NULL, NULL),
-(17, 'Cube', NULL, NULL),
-(18, 'Chunk', NULL, NULL),
-(19, 'Stalk', NULL, NULL),
-(20, 'Bunch', NULL, NULL),
-(21, 'single', NULL, NULL),
-(22, 'Piece', NULL, NULL);
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `migrations`
 --
 
@@ -840,7 +811,11 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (13, '2026_11_25_230636_create_dietary_restrictions_table', 1),
 (14, '2026_11_25_230850_create_meal_dietary_restrictions_table', 1),
 (15, '2026_11_25_231104_create_tags_table', 1),
-(16, '2026_11_25_231115_create_meal_tags_table', 1);
+(16, '2026_11_25_231115_create_meal_tags_table', 1),
+(17, '2026_11_28_010806_create_personal_access_tokens_table', 2),
+(18, '2026_12_06_152356_add_measurement_to_meal_ingredients_table', 2),
+(19, '2026_12_06_155403_drop_measurement_id_from_meal_ingredients_table', 3),
+(20, '2026_12_06_160345_drop_measurements_table', 4);
 
 -- --------------------------------------------------------
 
@@ -857,6 +832,25 @@ CREATE TABLE `password_reset_tokens` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `personal_access_tokens`
+--
+
+CREATE TABLE `personal_access_tokens` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `tokenable_type` varchar(255) NOT NULL,
+  `tokenable_id` bigint(20) UNSIGNED NOT NULL,
+  `name` text NOT NULL,
+  `token` varchar(64) NOT NULL,
+  `abilities` text DEFAULT NULL,
+  `last_used_at` timestamp NULL DEFAULT NULL,
+  `expires_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `sessions`
 --
 
@@ -868,6 +862,13 @@ CREATE TABLE `sessions` (
   `payload` longtext NOT NULL,
   `last_activity` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `sessions`
+--
+
+INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
+('HIwjIcAg0uKaSKRD4E63JfiDvyohUtAVgCKg5qtg', NULL, '127.0.0.1', 'PostmanRuntime/2.17.1', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoianB5MGExSERFeXA4eUxMVU96UldVVU1lOGVCcmkyMWJOQXZlYzNYRSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1795974786);
 
 -- --------------------------------------------------------
 
@@ -1075,7 +1076,6 @@ ALTER TABLE `meal_dietary_restrictions`
 --
 ALTER TABLE `meal_ingredients`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `meal_ingredients_measurement_id_foreign` (`measurement_id`),
   ADD KEY `meal_ingredients_meal_id_foreign` (`meal_id`),
   ADD KEY `meal_ingredients_ingredient_variant_id_foreign` (`ingredient_variant_id`);
 
@@ -1095,12 +1095,6 @@ ALTER TABLE `meal_types`
 ALTER TABLE `meal_types` ADD FULLTEXT KEY `meal_types_name_fulltext` (`name`);
 
 --
--- Indexes for table `measurements`
---
-ALTER TABLE `measurements`
-  ADD PRIMARY KEY (`id`);
-
---
 -- Indexes for table `migrations`
 --
 ALTER TABLE `migrations`
@@ -1111,6 +1105,15 @@ ALTER TABLE `migrations`
 --
 ALTER TABLE `password_reset_tokens`
   ADD PRIMARY KEY (`email`);
+
+--
+-- Indexes for table `personal_access_tokens`
+--
+ALTER TABLE `personal_access_tokens`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `personal_access_tokens_token_unique` (`token`),
+  ADD KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`),
+  ADD KEY `personal_access_tokens_expires_at_index` (`expires_at`);
 
 --
 -- Indexes for table `sessions`
@@ -1217,16 +1220,16 @@ ALTER TABLE `meal_types`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
 --
--- AUTO_INCREMENT for table `measurements`
---
-ALTER TABLE `measurements`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
-
---
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- AUTO_INCREMENT for table `personal_access_tokens`
+--
+ALTER TABLE `personal_access_tokens`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tags`
@@ -1282,8 +1285,7 @@ ALTER TABLE `meal_dietary_restrictions`
 --
 ALTER TABLE `meal_ingredients`
   ADD CONSTRAINT `meal_ingredients_ingredient_variant_id_foreign` FOREIGN KEY (`ingredient_variant_id`) REFERENCES `ingredient_variants` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `meal_ingredients_meal_id_foreign` FOREIGN KEY (`meal_id`) REFERENCES `meals` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `meal_ingredients_measurement_id_foreign` FOREIGN KEY (`measurement_id`) REFERENCES `measurements` (`id`) ON DELETE CASCADE;
+  ADD CONSTRAINT `meal_ingredients_meal_id_foreign` FOREIGN KEY (`meal_id`) REFERENCES `meals` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `meal_tags`
