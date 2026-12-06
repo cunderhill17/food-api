@@ -54,6 +54,8 @@ class MealRepository implements MealRepositoryInterface
                 return [
                     'id' => $item->id,
                     'quantity' => $item->quantity,
+                    'measurement_quantity' => $item->measurement_quantity,
+                    'measurement' => $item->measurement,
                     'ingredient_variant' => $item->ingredientVariant?->variant?->name,
                     'ingredient' => $item->ingredientVariant?->ingredient?->name,
                 ];
